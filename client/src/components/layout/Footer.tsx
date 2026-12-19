@@ -10,7 +10,7 @@ export function Footer() {
           <Link to="/" className="inline-flex items-center gap-2.5 group">
             <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20 transition-transform duration-300 group-hover:scale-105">
               <span className="text-primary-foreground font-extrabold text-sm tracking-tight">
-                N
+                S
               </span>
             </div>
             <span className="font-extrabold text-xl tracking-tight">
