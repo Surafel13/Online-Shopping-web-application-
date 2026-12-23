@@ -1,0 +1,78 @@
+services:
+
+  # FRONTEND
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: client-dev
+
+    container_name: ecommerce-client
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./client:/usr/local/app
+      - client_node_modules:/usr/local/app/node_modules
+
+    depends_on:
+      - server
+
+    restart: unless-stopped
+
+
+  # BACKEND
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: server-dev
+
+    container_name: ecommerce-server
+
+    ports:
+      - "7000:7000"
+
+    volumes:
+      - ./server:/usr/local/app
+      - server_node_modules:/usr/local/app/node_modules
+
+    environment:
+      NODE_ENV: development
+      PORT: 7000
+      MONGODB_URI: mongodb://mongodb:27017/ecommerce
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # DATABASE
+  mongodb:
+    image: mongo:7
+
+    container_name: ecommerce-mongodb
+
+    ports:
+      - "127.0.0.1:27017:27017"
+
+    volumes:
+      - mongodb_data:/data/db
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+
+# PERSISTENT VOLUMES
+volumes:
+  mongodb_data:
+  client_node_modules:
+  server_node_modules:

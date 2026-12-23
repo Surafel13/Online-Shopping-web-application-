@@ -1,3 +1,25 @@
+# Dependencies
 node_modules
-.env
+**/node_modules
 
+# Git
+.git
+.gitignore
+
+# Environment files
+.env
+.env.*
+! .env.example
+
+# Build outputs
+dist
+**/dist
+build
+**/build
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker
+docker-compose*
