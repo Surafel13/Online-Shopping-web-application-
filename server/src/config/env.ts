@@ -5,6 +5,7 @@ export const env = {
   JWT_EXPIRE: process.env.JWT_EXPIRES_IN || "1h",
   NODE_ENV: process.env.NODE_ENV || "development",
   CLIENT_URL: process.env.CLIENT_URL,
+  NGINX_URL: process.env.NGINX_URL,
 };
 
 if (!Number.isInteger(env.PORT) || env.PORT < 1 || env.PORT > 65_535) {

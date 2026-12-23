@@ -4,7 +4,6 @@ import helmet from "helmet";
 import cors from "cors";
 import swaggerUi from "swagger-ui-express"
 import { swaggerSpec } from "./config/swagger.js";
-import { env } from "./config/env.js";
 
 
 import morganMiddleware from "./utils/logger/morgan.middleware.js";
@@ -33,10 +32,10 @@ const app = express();
 app.use(helmet());
 
 app.use(
-    cors({
-        origin: env.CLIENT_URL,
-        credentials: true,
-    })
+  cors({
+    origin: ["http://localhost:5173", "http://localhost:8081"],
+    credentials: true,
+  }),
 );
 
 app.use(
