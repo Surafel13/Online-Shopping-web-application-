@@ -182,8 +182,8 @@ import {
   SuperAdminProfile,
 } from "./pages/superadmin/SuperAdminSections";
 
+import { AboutUs } from "./pages/AboutUs";
 import {
-  AboutPage,
   ContactPage,
   AddressesPage,
   AccountSettingsPage,
@@ -246,7 +246,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/collections" element={<Collections />} />
             <Route path="/categories" element={<Categories />} />
-            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/product/:id" element={<ProductDetail />} />
 
