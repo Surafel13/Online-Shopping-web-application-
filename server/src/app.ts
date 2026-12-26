@@ -20,6 +20,7 @@ import wishlistRoute from "./modules/wishlist/wishlist.routes.js";
 import reviewRoutes from "./modules/review/review.routes.js";
 import supportRoutes from "./modules/support/support.routes.js";
 import notificationRoutes from "./modules/notifications/notification.routes.js";
+import contactRoutes from "./modules/contact/contact.routes.js";
 import { restrictTo } from "./middleware/role.middleware.js";
 
 import superAdminRoute from "./modules/superadmin/superadmin.routes.js";
@@ -54,6 +55,7 @@ app.use("/api/auth", authRoute);
 // Public routes (NO auth required for browsing)
 app.use("/api/products", productRoute);
 app.use("/api/categories", categoryRoute);
+app.use("/api/contact", contactRoutes);
 
 // Protected user/account routes
 app.use("/api/account", authMiddleware, userRoute);

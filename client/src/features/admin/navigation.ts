@@ -10,6 +10,7 @@ import {
   Ticket,
   Star,
   HeadphonesIcon,
+  Mail,
   Bell,
   TrendingUp,
   DollarSign,
@@ -40,6 +41,13 @@ export const ADMIN_NAV: AdminNavItem[] = [
     icon: LayoutDashboard,
     group: "Dashboard",
     description: "Store-wide snapshot of sales, orders and activity.",
+  },
+  {
+    name: "Contact Messages",
+    slug: "contact",
+    icon: Mail,
+    group: "Dashboard",
+    description: "View and reply to customer inquiries from the Contact Us page.",
   },
 
   // Catalog Management

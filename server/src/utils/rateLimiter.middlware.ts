@@ -57,3 +57,8 @@ export const changePasswordRateLimiter = createAuthLimiter(
   10,
   "Too many password change attempts. Please try again later.",
 );
+
+export const contactRateLimiter = createAuthLimiter(
+  5,
+  "Too many contact messages sent. Please try again in 15 minutes.",
+);

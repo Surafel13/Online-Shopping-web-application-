@@ -1,5 +1,6 @@
 import {
   LayoutDashboard,
+  Mail,
   Users,
   ShieldCheck,
   Package,
@@ -32,6 +33,13 @@ export const SUPER_ADMIN_NAV: SuperAdminNavItem[] = [
     icon: LayoutDashboard,
     group: "Main",
     description: "Platform-wide snapshot of users, sales and system health.",
+  },
+  {
+    name: "Contact Messages",
+    slug: "contact",
+    icon: Mail,
+    group: "Main",
+    description: "View and reply to customer inquiries from the Contact Us page.",
   },
   {
     name: "User Management",

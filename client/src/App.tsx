@@ -134,6 +134,11 @@ const AdminSettings = lazy(() =>
     default: module.AdminSettings,
   })),
 );
+const AdminContactMessages = lazy(() =>
+  import("./pages/admin/AdminContactMessages").then((module) => ({
+    default: module.AdminContactMessages,
+  })),
+);
 const AdminSupportDashboard = lazy(() =>
   import("./pages/admin/AdminSupport").then((module) => ({
     default: module.AdminSupportDashboard,
@@ -183,8 +188,8 @@ import {
 } from "./pages/superadmin/SuperAdminSections";
 
 import { AboutUs } from "./pages/AboutUs";
+import { ContactUs } from "./pages/ContactUs";
 import {
-  ContactPage,
   AddressesPage,
   AccountSettingsPage,
 } from "./pages/PlaceholderPages";
@@ -247,7 +252,7 @@ function App() {
             <Route path="/collections" element={<Collections />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/about" element={<AboutUs />} />
-            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact" element={<ContactUs />} />
             <Route path="/product/:id" element={<ProductDetail />} />
 
             {/* Authentication Routes */}
@@ -391,6 +396,7 @@ function App() {
               {/* Customer Engagement */}
               <Route path="reviews" element={<AdminReviews />} />
               <Route path="support" element={<AdminSupportDashboard />} />
+              <Route path="contact" element={<AdminContactMessages />} />
               <Route path="notifications" element={<AdminNotifications />} />
 
               {/* Analytics */}
@@ -421,6 +427,7 @@ function App() {
             >
               <Route index element={<SuperAdminOverview />} />
               <Route path="overview" element={<SuperAdminOverview />} />
+              <Route path="contact" element={<AdminContactMessages />} />
 
               {/* User Management */}
               <Route path="users" element={<SuperAdminUsers />} />
