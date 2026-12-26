@@ -150,7 +150,6 @@ import {
   AdminSalesReports,
   AdminRevenueReports,
   AdminProductPerformance,
-  AdminChangePassword as _unusedAdminChangePassword,
 } from "./pages/admin/AdminPlaceholderSections";
 
 import { SuperAdminLayout } from "./components/layout/SuperAdminLayout";

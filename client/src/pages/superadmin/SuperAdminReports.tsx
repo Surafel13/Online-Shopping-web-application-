@@ -78,7 +78,10 @@ export function SuperAdminReports() {
   }, [period, startDate, endDate]);
 
   useEffect(() => {
-    void loadReports();
+    const id = requestAnimationFrame(() => {
+      void loadReports();
+    });
+    return () => cancelAnimationFrame(id);
   }, [loadReports]);
 
   const handleExportCsv = () => {

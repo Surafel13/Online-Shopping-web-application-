@@ -140,7 +140,10 @@ export function SuperAdminUsers() {
   }, [page, debouncedSearch, roleFilter, statusFilter, sortBy, sortOrder]);
 
   useEffect(() => {
-    void loadUsers();
+    const id = requestAnimationFrame(() => {
+      void loadUsers();
+    });
+    return () => cancelAnimationFrame(id);
   }, [loadUsers]);
 
   const handleOpenDetail = async (user: ApiUser) => {

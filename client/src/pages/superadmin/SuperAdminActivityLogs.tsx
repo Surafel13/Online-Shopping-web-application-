@@ -98,7 +98,10 @@ export function SuperAdminActivityLogs() {
   ]);
 
   useEffect(() => {
-    void loadLogs();
+    const id = requestAnimationFrame(() => {
+      void loadLogs();
+    });
+    return () => cancelAnimationFrame(id);
   }, [loadLogs]);
 
   const handleExport = async () => {
