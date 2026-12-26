@@ -40,6 +40,26 @@ const Categories = lazy(() =>
 const Login = lazy(() =>
   import("./pages/Login").then((module) => ({ default: module.Login })),
 );
+const ForgotPassword = lazy(() =>
+  import("./pages/ForgotPassword").then((module) => ({
+    default: module.ForgotPassword,
+  })),
+);
+const ResetPassword = lazy(() =>
+  import("./pages/ResetPassword").then((module) => ({
+    default: module.ResetPassword,
+  })),
+);
+const GoogleCallback = lazy(() =>
+  import("./pages/GoogleCallback").then((module) => ({
+    default: module.GoogleCallback,
+  })),
+);
+const AdminChangePassword = lazy(() =>
+  import("./pages/admin/AdminChangePassword").then((module) => ({
+    default: module.AdminChangePassword,
+  })),
+);
 const Register = lazy(() =>
   import("./pages/Register").then((module) => ({ default: module.Register })),
 );
@@ -122,19 +142,15 @@ const AdminSupportDashboard = lazy(() =>
 
 import {
   AdminAddProduct,
-  AdminInventory,
   AdminPayments,
-  AdminRefunds,
-  AdminSellers,
   AdminPromotions,
   AdminCoupons,
   AdminReviews,
-  AdminDisputes,
   AdminNotifications,
   AdminSalesReports,
   AdminRevenueReports,
   AdminProductPerformance,
-  AdminChangePassword,
+  AdminChangePassword as _unusedAdminChangePassword,
 } from "./pages/admin/AdminPlaceholderSections";
 
 import { SuperAdminLayout } from "./components/layout/SuperAdminLayout";
@@ -162,7 +178,6 @@ import {
   SuperAdminPayments,
   SuperAdminReviews,
   SuperAdminReports,
-  SuperAdminInventory,
   SuperAdminActivityLogs,
   SuperAdminSettings,
   SuperAdminProfile,
@@ -238,6 +253,9 @@ function App() {
 
             {/* Authentication Routes */}
             <Route path="/login" element={<Login />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/auth/google/callback" element={<GoogleCallback />} />
             <Route path="/register" element={<Register />} />
 
             {/* Protected Routes */}
@@ -359,16 +377,13 @@ function App() {
               <Route path="products" element={<AdminProducts />} />
               <Route path="add-product" element={<AdminAddProduct />} />
               <Route path="categories" element={<AdminCategories />} />
-              <Route path="inventory" element={<AdminInventory />} />
 
               {/* Sales Management */}
               <Route path="orders" element={<AdminOrders />} />
               <Route path="payments" element={<AdminPayments />} />
-              <Route path="refunds" element={<AdminRefunds />} />
 
               {/* User Management */}
               <Route path="customers" element={<AdminCustomers />} />
-              <Route path="sellers" element={<AdminSellers />} />
 
               {/* Marketing */}
               <Route path="promotions" element={<AdminPromotions />} />
@@ -377,7 +392,6 @@ function App() {
               {/* Customer Engagement */}
               <Route path="reviews" element={<AdminReviews />} />
               <Route path="support" element={<AdminSupportDashboard />} />
-              <Route path="disputes" element={<AdminDisputes />} />
               <Route path="notifications" element={<AdminNotifications />} />
 
               {/* Analytics */}
@@ -421,7 +435,6 @@ function App() {
               <Route path="payments" element={<SuperAdminPayments />} />
               <Route path="reviews" element={<SuperAdminReviews />} />
               <Route path="reports" element={<SuperAdminReports />} />
-              <Route path="inventory" element={<SuperAdminInventory />} />
 
               {/* System Management */}
               <Route

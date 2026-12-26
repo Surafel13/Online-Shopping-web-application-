@@ -30,14 +30,15 @@ export const profileService = {
     return requireApiValue(data.profile, 'profile');
   },
 
-  async changePassword(payload: IChangePassword) {
-    await apiClient.patch<ApiResponse>(
+  async changePassword(payload: IChangePassword): Promise<string | undefined> {
+    const { data } = await apiClient.patch<ApiResponse & { token?: string }>(
       '/account/profile/password',
       {
         currentPassword: payload.currentPassword,
         newPassword: payload.newPassword,
       },
     );
+    return data.token;
   },
 
   async deleteAccount() {

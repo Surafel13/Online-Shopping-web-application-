@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import {
   User, FileText, MapPin, ShieldCheck, LogOut, Package, Heart, Star,
-  Plus, Eye, EyeOff, CheckCircle2, Trash2, Pencil, ChevronRight,
+  Plus, CheckCircle2, Trash2, Pencil, ChevronRight,
 } from 'lucide-react';
 import type { RootState, AppDispatch } from '../redux/store';
 import { logout, updateAuthUser, type AuthUser } from '../redux/slices/authSlice';
@@ -20,7 +20,7 @@ import { Input } from '../components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { cn } from '../lib/utils';
 import type { ApiAddress, UserProfile } from '../types/api';
-import type { IAddress, IChangePassword, IUpdateProfile } from '../types/user.types';
+import type { IAddress, IUpdateProfile } from '../types/user.types';
 
 const NAV = [
   { id: 'overview', label: 'Overview', icon: User },
@@ -29,7 +29,6 @@ const NAV = [
   { id: 'security', label: 'Security', icon: ShieldCheck },
 ] as const;
 type NavId = (typeof NAV)[number]['id'];
-type PasswordField = keyof IChangePassword;
 type ProfileProps = { profile: UserProfile; onProfileChange: (profile: UserProfile) => void };
 
 const primaryBtn = 'rounded-xl bg-blue-600 text-white hover:bg-blue-700';
@@ -387,75 +386,13 @@ function SavedAddresses({ profile, onProfileChange }: ProfileProps) {
   );
 }
 
-const PASSWORD_FIELDS = [
-  ['currentPassword', 'Current Password', 'Enter your current password'],
-  ['newPassword', 'New Password', 'Min. 8 characters'],
-  ['confirmPassword', 'Confirm New Password', 'Repeat your new password'],
-] as const;
-const STRENGTH_LABELS = ['', 'Weak', 'Fair', 'Good', 'Strong'];
-const STRENGTH_COLORS = ['', 'bg-red-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
-const emptyPasswords: IChangePassword = { currentPassword: '', newPassword: '', confirmPassword: '' };
+import { ChangePasswordForm } from '../components/common/ChangePasswordForm';
 
-function AccountSecurity() {
-  const [form, setForm] = useState<IChangePassword>(emptyPasswords);
-  const [show, setShow] = useState<Partial<Record<PasswordField, boolean>>>({});
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState('');
-  const [isUpdating, setIsUpdating] = useState(false);
-  const score = [/.{8,}/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter((rule) => rule.test(form.newPassword)).length;
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setError('');
-    if (form.newPassword.length < 8) { setError('New password must be at least 8 characters.'); return; }
-    if (form.newPassword !== form.confirmPassword) { setError('New passwords do not match.'); return; }
-    setIsUpdating(true);
-    try {
-      await profileService.changePassword(form);
-      setSaved(true);
-      setForm(emptyPasswords);
-      setTimeout(() => setSaved(false), 4000);
-    } catch (requestError) {
-      setError(getApiErrorMessage(requestError, 'Failed to update password.'));
-    } finally {
-      setIsUpdating(false);
-    }
-  };
-
+function AccountSecurity({ hasPassword, email }: { hasPassword?: boolean; email?: string }) {
   return (
     <div className="space-y-6">
       <Card title="Account security" description="Keep your account safe by using a strong password.">
-        <form onSubmit={handleSubmit} className="max-w-lg space-y-5">
-          {PASSWORD_FIELDS.map(([key, label, placeholder]) => (
-            <div key={key}>
-              <FormInput label={label} placeholder={placeholder} value={form[key]}
-                type={show[key] ? 'text' : 'password'}
-                onChange={(v) => setForm((f) => ({ ...f, [key]: v }))}
-                rightEl={
-                  <button type="button" className="text-muted-foreground hover:text-foreground"
-                    aria-label={`${show[key] ? 'Hide' : 'Show'} ${label.toLowerCase()}`}
-                    onClick={() => setShow((s) => ({ ...s, [key]: !s[key] }))}>
-                    {show[key] ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                } />
-              {key === 'newPassword' && form.newPassword && (
-                <div className="mt-2 flex items-center gap-3">
-                  <div className="flex flex-1 gap-1">
-                    {[1, 2, 3, 4].map((i) => (
-                      <div key={i} className={cn('h-1 flex-1 rounded-full', i <= score ? STRENGTH_COLORS[score] : 'bg-muted')} />
-                    ))}
-                  </div>
-                  <span className="text-xs font-medium">{STRENGTH_LABELS[score]}</span>
-                </div>
-              )}
-            </div>
-          ))}
-          {error && <p role="alert" className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-sm text-red-600">{error}</p>}
-          <div className="flex flex-wrap items-center gap-4">
-            <Button type="submit" disabled={isUpdating} className={primaryBtn}>{isUpdating ? 'Updating...' : 'Update password'}</Button>
-            {saved && <Saved text="Updated!" />}
-          </div>
-        </form>
+        <ChangePasswordForm hasPassword={hasPassword} email={email} />
       </Card>
 
       <Card title="Security tips">
@@ -554,7 +491,7 @@ export function Profile() {
             {profile && <SavedAddresses profile={profile} onProfileChange={setProfile} />}
           </TabsContent>
           <TabsContent value="security" className="mt-0">
-            <AccountSecurity />
+            <AccountSecurity hasPassword={profile?.hasPassword} email={profile?.email} />
           </TabsContent>
         </div>
       </Tabs>

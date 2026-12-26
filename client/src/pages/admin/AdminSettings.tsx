@@ -7,6 +7,7 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs';
 import { profileService } from '../../services';
+import { ChangePasswordForm } from '../../components/common/ChangePasswordForm';
 import type { AppDispatch, RootState } from '../../redux/store';
 import { updateAuthUser } from '../../redux/slices/authSlice';
 import { showError, showSuccess } from '../../redux/slices/uiSlice';
@@ -99,21 +100,7 @@ export function AdminSettings() {
             <TabsContent value="security" className="mt-0">
               <div className="bg-card border rounded-xl shadow-sm p-6">
                 <h3 className="text-lg font-semibold mb-4">Change Password</h3>
-                <div className="space-y-4 max-w-md">
-                  <div>
-                    <label className="text-sm font-medium mb-1 block">Current Password</label>
-                    <Input type="password" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1 block">New Password</label>
-                    <Input type="password" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1 block">Confirm New Password</label>
-                    <Input type="password" />
-                  </div>
-                  <Button className="mt-4 bg-blue-600 hover:bg-blue-700 text-white">Update Password</Button>
-                </div>
+                <ChangePasswordForm email={email} />
               </div>
             </TabsContent>
 

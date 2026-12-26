@@ -17,7 +17,7 @@ export class UserProfileRepository {
   async updatePassword(userId: string, password: string) {
     return await Users.findByIdAndUpdate(
       userId,
-      { $set: { password } },
+      { $set: { password, passwordChangedAt: new Date() } },
       { new: true },
     );
   }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config/api';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { registerUser, clearAuthError } from '../redux/slices/authSlice';
@@ -91,6 +92,9 @@ export function Register() {
                 type="button"
                 variant="outline"
                 className="w-full text-sm"
+                onClick={() => {
+                  window.location.href = `${API_BASE_URL}/auth/google`;
+                }}
               >
                 <svg
                   className="mr-2 h-4 w-4"
@@ -105,6 +109,9 @@ export function Register() {
                 type="button"
                 variant="outline"
                 className="w-full text-sm"
+                onClick={() => {
+                  window.location.href = `${API_BASE_URL}/auth/google`;
+                }}
               >
                 <svg
                   className="mr-2 h-4 w-4"

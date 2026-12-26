@@ -31,12 +31,15 @@ export const updateUserByAdmin = asyncHandler(
 
 export const getProfile = asyncHandler(async (req: Request, res: Response) => {
   const userId = getAuthenticatedUser(req).id;
-  const user = await userProfileService.getUserProfile(userId);
-  const permissionCodes = await getEffectivePermissionCodes(userId);
+  const [user, permissionCodes, hasPassword] = await Promise.all([
+    userProfileService.getUserProfile(userId),
+    getEffectivePermissionCodes(userId),
+    userProfileService.hasPassword(userId),
+  ]);
 
   res.status(200).json({
     success: true,
-    profile: { ...user.toObject(), permissionCodes },
+    profile: { ...user.toObject(), permissionCodes, hasPassword },
   });
 });
 
@@ -68,10 +71,11 @@ export const updateProfile = asyncHandler(
 export const changePassword = asyncHandler(
   async (req: Request, res: Response) => {
     const userId = getAuthenticatedUser(req).id;
-    await userProfileService.changePassword(userId, req.body);
+    const token = await userProfileService.changePassword(userId, req.body);
     res.status(200).json({
       success: true,
       message: "Password updated successfully.",
+      token,
     });
   },
 );

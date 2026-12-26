@@ -9,7 +9,6 @@ export const CATEGORIES: { value: TicketCategory; label: string }[] = [
   { value: "order", label: "Order issue" },
   { value: "payment", label: "Payment & billing" },
   { value: "shipping", label: "Shipping & delivery" },
-  { value: "returns", label: "Returns & refunds" },
   { value: "product", label: "Product question" },
   { value: "account", label: "Account & login" },
   { value: "technical", label: "Technical problem" },

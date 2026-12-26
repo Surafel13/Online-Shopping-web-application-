@@ -8,7 +8,6 @@ import {
   CreditCard,
   Star,
   BarChart3,
-  Boxes,
   ScrollText,
   Settings,
   UserCog,
@@ -81,7 +80,7 @@ export const SUPER_ADMIN_NAV: SuperAdminNavItem[] = [
     slug: "payments",
     icon: CreditCard,
     group: "Commerce",
-    description: "Track transactions, payment statuses and refunds.",
+    description: "Track transactions and payment statuses.",
   },
   {
     name: "Reviews & Ratings",
@@ -96,13 +95,6 @@ export const SUPER_ADMIN_NAV: SuperAdminNavItem[] = [
     icon: BarChart3,
     group: "Insights",
     description: "Deep-dive reports on revenue, growth and performance.",
-  },
-  {
-    name: "Inventory Management",
-    slug: "inventory",
-    icon: Boxes,
-    group: "Insights",
-    description: "Stock levels, low-stock alerts and replenishment.",
   },
   {
     name: "Activity Logs",

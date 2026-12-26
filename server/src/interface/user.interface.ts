@@ -17,7 +17,12 @@ export interface IUser {
   _id?: Types.ObjectId;
   username: string;
   email: string;
-  password: string;
+  password?: string;
+  googleId?: string;
+  emailVerified?: boolean;
+  passwordChangedAt?: Date;
+  resetPasswordToken?: string;
+  resetPasswordExpires?: Date;
   phone?: string;
   role: "customer" | "admin" | "super_admin";
   isActive: boolean;

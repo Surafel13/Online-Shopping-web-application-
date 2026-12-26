@@ -59,6 +59,7 @@ export const authMiddleware = async (
       id?: string;
       userId?: string;
       _id?: string;
+      iat?: number;
     };
 
     const userId = decoded.id || decoded.userId || decoded._id;
@@ -71,6 +72,18 @@ export const authMiddleware = async (
 
     if (!user) {
       throw new AppError("User not found", 401);
+    }
+
+    if (user.passwordChangedAt && decoded.iat) {
+      const passwordChangedSeconds = Math.floor(
+        user.passwordChangedAt.getTime() / 1000,
+      );
+      if (decoded.iat < passwordChangedSeconds) {
+        throw new AppError(
+          "Password was recently changed. Please log in again.",
+          401,
+        );
+      }
     }
 
     if (!user.isActive) {

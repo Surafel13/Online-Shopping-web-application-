@@ -126,6 +126,10 @@ const authSlice = createSlice({
     updateAuthUser(state, action: PayloadAction<Partial<AuthUser>>) {
       if (state.user) state.user = { ...state.user, ...action.payload };
     },
+    setAuthToken(state, action: PayloadAction<string>) {
+      state.token = action.payload;
+      localStorage.setItem(TOKEN_KEY, action.payload);
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -179,7 +183,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout, clearAuthError, updateAuthUser } = authSlice.actions;
+export const { logout, clearAuthError, updateAuthUser, setAuthToken } = authSlice.actions;
 export default authSlice.reducer;
 
 // ---- selectors ----

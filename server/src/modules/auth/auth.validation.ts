@@ -19,3 +19,16 @@ export const userLoginSchema = z.object({
   email: z.email("Invalid Email"),
   password: z.string().min(8, "Password must be at least 8 characters"),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: z.email("Invalid Email"),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1, "Reset token is required"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+});
+
+export const googleExchangeSchema = z.object({
+  code: z.string().min(1, "Authorization code is required"),
+});

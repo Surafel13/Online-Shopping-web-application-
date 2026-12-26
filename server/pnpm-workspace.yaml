@@ -5,3 +5,5 @@ allowBuilds:
   core-js: false
   esbuild: true
   protobufjs: false
+minimumReleaseAgeExclude:
+  - nodemailer@11.3.0

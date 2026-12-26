@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { API_BASE_URL } from '../config/api';
 import { loginUser, clearAuthError } from '../redux/slices/authSlice';
 import type { AppDispatch, RootState } from '../redux/store';
 import { getPostAuthRedirect } from '../lib/authRedirect';
@@ -63,11 +64,25 @@ export function Login() {
             )}
 
             <div className="grid grid-cols-2 gap-4 mb-6">
-              <Button type="button" variant="outline" className="w-full">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  window.location.href = `${API_BASE_URL}/auth/google`;
+                }}
+              >
                 <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
                 Google
               </Button>
-              <Button type="button" variant="outline" className="w-full">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  window.location.href = `${API_BASE_URL}/auth/google`;
+                }}
+              >
                 <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V15.33H7.898v-3.33h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.876h2.773l-.443 3.33h-2.33v6.549C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
                 Apple
               </Button>
@@ -87,7 +102,7 @@ export function Login() {
               <div>
                 <div className="flex justify-between items-center mb-1.5">
                   <label className="text-sm font-medium">Password</label>
-                  <a href="#" className="text-xs text-blue-600 hover:underline">Forgot password?</a>
+                  <Link to="/forgot-password" className="text-xs text-blue-600 hover:underline">Forgot password?</Link>
                 </div>
                 <div className="relative">
                   <Input name="password" autoComplete="current-password" type="password" placeholder="••••••••" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />

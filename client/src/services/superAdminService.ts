@@ -1,11 +1,17 @@
 import apiClient, { requireApiList, requireApiValue } from "./api";
 import type {
   AdminStatus,
+  ApiActivityLog,
   ApiAdmin,
   ApiPermission,
   ApiResponse,
   ApiRole,
+  ApiUser,
+  SuperAdminActivityLogsResponse,
   SuperAdminOverview,
+  SuperAdminReportsResponse,
+  SuperAdminUserDetailResponse,
+  SuperAdminUsersResponse,
 } from "../types/api";
 
 const list = async <T>(url: string) =>
@@ -125,5 +131,103 @@ export const superAdminService = {
   },
   async deleteRole(id: string) {
     await apiClient.delete(`/super-admin/roles/${id}`);
+  },
+
+  // User Management
+  async listUsers(params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    role?: string;
+    status?: string;
+    sortBy?: string;
+    sortOrder?: string;
+  }) {
+    const { data } = await apiClient.get<ApiResponse<SuperAdminUsersResponse>>(
+      "/super-admin/users",
+      { params },
+    );
+    return requireApiValue(data.data, "users");
+  },
+  async getUserById(id: string) {
+    const { data } = await apiClient.get<
+      ApiResponse<SuperAdminUserDetailResponse>
+    >(`/super-admin/users/${id}`);
+    return requireApiValue(data.data, "user detail");
+  },
+  async updateUser(
+    id: string,
+    payload: {
+      username?: string;
+      email?: string;
+      phone?: string;
+      isActive?: boolean;
+      status?: "active" | "inactive" | "suspended";
+    },
+  ) {
+    const { data } = await apiClient.patch<ApiResponse<ApiUser>>(
+      `/super-admin/users/${id}`,
+      payload,
+    );
+    return requireApiValue(data.data, "user");
+  },
+  async updateUserStatus(
+    id: string,
+    payload: {
+      isActive?: boolean;
+      status?: "active" | "inactive" | "suspended";
+    },
+  ) {
+    const { data } = await apiClient.patch<ApiResponse<ApiUser>>(
+      `/super-admin/users/${id}/status`,
+      payload,
+    );
+    return requireApiValue(data.data, "user");
+  },
+  async deleteUser(id: string) {
+    await apiClient.delete(`/super-admin/users/${id}`);
+  },
+
+  // Reports & Analytics
+  async getReports(params?: {
+    period?: string;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const { data } = await apiClient.get<
+      ApiResponse<SuperAdminReportsResponse>
+    >("/super-admin/reports", { params });
+    return requireApiValue(data.data, "reports");
+  },
+
+  // Activity Logs
+  async listActivityLogs(params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    module?: string;
+    action?: string;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const { data } = await apiClient.get<
+      ApiResponse<SuperAdminActivityLogsResponse>
+    >("/super-admin/activity-logs", { params });
+    return requireApiValue(data.data, "activity logs");
+  },
+  async exportActivityLogs(params?: {
+    search?: string;
+    module?: string;
+    action?: string;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const { data } = await apiClient.get<ApiResponse<ApiActivityLog[]>>(
+      "/super-admin/activity-logs/export",
+      { params },
+    );
+    return requireApiList(data.data, "activity logs export");
   },
 };

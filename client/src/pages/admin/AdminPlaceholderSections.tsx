@@ -3,17 +3,8 @@ import { AdminSectionPlaceholder } from "./AdminSectionPlaceholder";
 export const AdminAddProduct = () => (
   <AdminSectionPlaceholder slug="add-product" />
 );
-export const AdminInventory = () => (
-  <AdminSectionPlaceholder slug="inventory" />
-);
 export const AdminPayments = () => (
   <AdminSectionPlaceholder slug="payments" />
-);
-export const AdminRefunds = () => (
-  <AdminSectionPlaceholder slug="refunds" />
-);
-export const AdminSellers = () => (
-  <AdminSectionPlaceholder slug="sellers" />
 );
 export const AdminPromotions = () => (
   <AdminSectionPlaceholder slug="promotions" />
@@ -26,9 +17,6 @@ export const AdminReviews = () => (
 );
 export const AdminSupport = () => (
   <AdminSectionPlaceholder slug="support" />
-);
-export const AdminDisputes = () => (
-  <AdminSectionPlaceholder slug="disputes" />
 );
 export const AdminNotifications = () => (
   <AdminSectionPlaceholder slug="notifications" />

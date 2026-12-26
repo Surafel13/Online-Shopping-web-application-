@@ -5,7 +5,6 @@ export const PERMISSION_MODULES = [
   { key: "orders", label: "Orders" },
   { key: "customers", label: "Customers" },
   { key: "payments", label: "Payments" },
-  { key: "inventory", label: "Inventory" },
   { key: "reports", label: "Reports" },
 ] as const;
 

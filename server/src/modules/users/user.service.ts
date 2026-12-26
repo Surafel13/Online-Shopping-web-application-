@@ -2,6 +2,7 @@ import { AppError } from "../../utils/appError.utils.js";
 import { UserProfileRepository } from "./user.repo.js";
 import { Types } from "mongoose";
 import bcrypt from "bcrypt";
+import { generateToken } from "../../utils/jwt.utils.js";
 import type { IAddress } from "../../interface/user.interface.js";
 import {
   addressSchema,
@@ -75,8 +76,14 @@ export class UserProfileService {
     const { currentPassword, newPassword } =
       changePasswordSchema.parse(passwordData);
     const user = await this.userProfileRepo.getProfileWithPassword(userId);
-    if (!user?.password) {
+    if (!user) {
       throw new AppError("Account not found", 404);
+    }
+    if (!user.password) {
+      throw new AppError(
+        "This account uses Google sign-in and has no password set. Use Forgot Password to set one.",
+        400,
+      );
     }
 
     const currentMatches = await bcrypt.compare(currentPassword, user.password);
@@ -86,6 +93,12 @@ export class UserProfileService {
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     await this.userProfileRepo.updatePassword(userId, hashedPassword);
+    return generateToken(user._id, user.role);
+  }
+
+  async hasPassword(userId: string): Promise<boolean> {
+    const user = await this.userProfileRepo.getProfileWithPassword(userId);
+    return Boolean(user?.password);
   }
 
   async deleteProfile(userId: string) {

@@ -11,11 +11,13 @@ export interface ApiResponse<T = unknown> {
 }
 
 export interface ApiUser {
+  hasPassword?: boolean;
   _id: string;
   username: string;
   email: string;
   role: "customer" | "admin" | "super_admin";
   isActive: boolean;
+  status?: "active" | "inactive" | "suspended";
   addresses?: ApiAddress[];
   profileImg?: string;
   phone?: string;
@@ -120,6 +122,7 @@ export interface ApiProduct {
   images: string[];
   rating?: number;
   isActive?: boolean;
+  hasPassword?: boolean;
   reviewCount?: number;
   createdAt?: string;
   updatedAt?: string;
@@ -187,4 +190,100 @@ export interface ApiOrder {
   orderStatus: OrderStatus;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  pageCount: number;
+}
+
+export interface SuperAdminUsersResponse {
+  users: ApiUser[];
+  pagination: PaginationMeta;
+  summary: {
+    total: number;
+    active: number;
+    inactive: number;
+    customers: number;
+    admins: number;
+  };
+}
+
+export interface SuperAdminUserDetailResponse {
+  user: ApiUser;
+  stats: {
+    totalOrders: number;
+    totalSpent: number;
+  };
+  recentOrders: Array<{
+    _id: string;
+    orderNumber?: string;
+    totalAmount: number;
+    orderStatus: OrderStatus;
+    paymentStatus: PaymentStatus;
+    createdAt: string;
+  }>;
+}
+
+export interface SuperAdminReportsResponse {
+  period: string;
+  kpis: {
+    totalRevenue: number;
+    totalOrders: number;
+    averageOrderValue: number;
+    newUsers: number;
+    cancelledOrders: number;
+    deliveredOrders: number;
+    fulfilmentRate: number;
+  };
+  revenueTrend: Array<{
+    date: string;
+    revenue: number;
+    orders: number;
+  }>;
+  ordersByStatus: Array<{
+    status: string;
+    count: number;
+    revenue: number;
+  }>;
+  topProducts: Array<{
+    productId: string;
+    name: string;
+    totalQuantity: number;
+    totalRevenue: number;
+  }>;
+  userGrowth: Array<{
+    date: string;
+    users: number;
+  }>;
+  paymentMethods: Array<{
+    method: string;
+    count: number;
+    amount: number;
+  }>;
+}
+
+export interface ApiActivityLog {
+  _id: string;
+  actorId?: string | null;
+  actorEmail: string;
+  actorRole: string;
+  action: string;
+  module: string;
+  targetId?: string;
+  targetType?: string;
+  description: string;
+  metadata?: Record<string, unknown>;
+  ipAddress?: string;
+  status: 'success' | 'failure';
+  createdAt: string;
+}
+
+export interface SuperAdminActivityLogsResponse {
+  logs: ApiActivityLog[];
+  pagination: PaginationMeta;
+  modules: string[];
+  actions: string[];
 }

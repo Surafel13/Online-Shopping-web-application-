@@ -137,7 +137,10 @@ export class AdminService {
       }
       $set.email = data.email;
     }
-    if (data.password) $set.password = await bcrypt.hash(data.password, 10);
+    if (data.password) {
+      $set.password = await bcrypt.hash(data.password, 10);
+      $set.passwordChangedAt = new Date();
+    }
 
     if (Object.keys($set).length) await Users.updateOne({ _id: id }, { $set });
     return this.findAdmin(id);

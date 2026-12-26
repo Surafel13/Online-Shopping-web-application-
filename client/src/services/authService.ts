@@ -19,4 +19,26 @@ export const authService = {
     });
     return requireApiValue(data.result, 'authentication result');
   },
+
+  async forgotPassword(email: string) {
+    const { data } = await apiClient.post<ApiResponse>('/auth/forgot-password', {
+      email: email.trim(),
+    });
+    return data.message ?? 'If an account with that email exists, a password reset link has been sent.';
+  },
+
+  async resetPassword(token: string, password: string) {
+    const { data } = await apiClient.post<ApiResponse>('/auth/reset-password', {
+      token,
+      password,
+    });
+    return data.message ?? 'Password has been reset successfully.';
+  },
+
+  async exchangeGoogleCode(code: string) {
+    const { data } = await apiClient.post<ApiResponse<AuthResult>>('/auth/google/exchange', {
+      code,
+    });
+    return requireApiValue(data.result, 'authentication result');
+  },
 };

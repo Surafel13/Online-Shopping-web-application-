@@ -9,9 +9,6 @@ import { swaggerSpec } from "./config/swagger.js";
 import morganMiddleware from "./utils/logger/morgan.middleware.js";
 import { ErrorHandler } from "./middleware/error.middleware.js";
 import { authMiddleware } from "./middleware/auth.middleware.js";
-import {
-    authRateLimiter,
-} from "./utils/rateLimiter.middlware.js";
 
 // Routes
 import authRoute from "./modules/auth/auth.routes.js";
@@ -51,13 +48,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morganMiddleware);
 
-
-import aiRoutes from "./modules/ai/ai.routes.js";
-
-app.use("/api/ask", aiRoutes)
-
-// Auth routes (rate limited)
-app.use("/api/auth", authRateLimiter, authRoute);
+// Auth routes (per-route rate limited inside auth.routes.ts)
+app.use("/api/auth", authRoute);
 
 // Public routes (NO auth required for browsing)
 app.use("/api/products", productRoute);

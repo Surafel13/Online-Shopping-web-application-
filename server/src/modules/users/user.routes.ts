@@ -6,6 +6,7 @@ import {
   restrictAdminToCustomers,
 } from "../../middleware/permission.middleware.js";
 import { upload } from "../../config/multer.js";
+import { changePasswordRateLimiter } from "../../utils/rateLimiter.middlware.js";
 
 import {
   getAllUsers,
@@ -96,7 +97,7 @@ userRouter.patch(
   upload.single("image"),
   updateProfile,
 );
-userRouter.patch("/profile/password", changePassword);
+userRouter.patch("/profile/password", changePasswordRateLimiter, changePassword);
 
 /**
  * @swagger

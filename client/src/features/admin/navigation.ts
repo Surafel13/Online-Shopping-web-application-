@@ -3,17 +3,13 @@ import {
   Package,
   PlusCircle,
   Tags,
-  Boxes,
   ShoppingBag,
   CreditCard,
-  RotateCcw,
   Users,
-  Store,
   Megaphone,
   Ticket,
   Star,
   HeadphonesIcon,
-  Scale,
   Bell,
   TrendingUp,
   DollarSign,
@@ -68,13 +64,6 @@ export const ADMIN_NAV: AdminNavItem[] = [
     group: "Catalog Management",
     description: "Organize and manage product categories.",
   },
-  {
-    name: "Inventory",
-    slug: "inventory",
-    icon: Boxes,
-    group: "Catalog Management",
-    description: "Track stock levels and manage inventory.",
-  },
 
   // Sales Management
   {
@@ -91,13 +80,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
     group: "Sales Management",
     description: "Track payment transactions and statuses.",
   },
-  {
-    name: "Refunds",
-    slug: "refunds",
-    icon: RotateCcw,
-    group: "Sales Management",
-    description: "Process and manage customer refunds.",
-  },
+
 
   // User Management
   {
@@ -106,13 +89,6 @@ export const ADMIN_NAV: AdminNavItem[] = [
     icon: Users,
     group: "User Management",
     description: "View and manage customer accounts.",
-  },
-  {
-    name: "Sellers",
-    slug: "sellers",
-    icon: Store,
-    group: "User Management",
-    description: "Manage seller accounts and activity.",
   },
 
   // Marketing
@@ -145,13 +121,6 @@ export const ADMIN_NAV: AdminNavItem[] = [
     icon: HeadphonesIcon,
     group: "Customer Engagement",
     description: "Handle customer inquiries and support tickets.",
-  },
-  {
-    name: "Disputes",
-    slug: "disputes",
-    icon: Scale,
-    group: "Customer Engagement",
-    description: "Manage and resolve customer disputes.",
   },
   {
     name: "Notifications",
@@ -205,17 +174,13 @@ export const ADMIN_PERMISSION_BY_SLUG: Record<string, string> = {
   products: "products:view",
   "add-product": "products:create",
   categories: "products:view",
-  inventory: "inventory:view",
   orders: "orders:view",
   payments: "payments:view",
-  refunds: "payments:view",
   customers: "customers:view",
-  sellers: "customers:view",
   promotions: "products:update",
   coupons: "products:update",
   reviews: "products:view",
   support: "orders:view",
-  disputes: "orders:view",
   notifications: "orders:view",
   analytics: "reports:view",
   "analytics/sales": "reports:view",
